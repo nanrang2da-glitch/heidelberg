@@ -1,5 +1,5 @@
-// 오프라인용 서비스 워커 — 버전: 20261116-143233
-const CACHE = "hc-map-20261116-143233";
+// 오프라인용 서비스 워커 — 버전: 20261129-155721
+const CACHE = "hc-map-20261129-155721";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
@@ -13,6 +13,9 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
+  // 하위 폴더(예: teacher/)의 파일은 그 폴더의 앱이 따로 맡음
+  const url = new URL(req.url), scopePath = new URL(self.registration.scope).pathname;
+  if (url.origin === location.origin && url.pathname.startsWith(scopePath) && url.pathname.slice(scopePath.length).includes("/")) return;
   // 페이지: 인터넷이 되면 최신 버전, 안 되면(또는 3초 넘게 걸리면) 저장된 버전
   if (req.mode === "navigate") {
     const net = fetch(req).then(res => {

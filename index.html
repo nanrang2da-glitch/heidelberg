@@ -17,6 +17,8 @@
 .top{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 #strip{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .zoom{right:max(12px,env(safe-area-inset-right))}
+/* 교사용 교재로 가는 버튼 */
+.tools .tlink{border:1px solid var(--line);background:var(--surface);padding:6px 11px;border-radius:999px;font-size:13px;color:var(--ink);text-decoration:none;flex:none;display:inline-flex;align-items:center}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -265,6 +267,7 @@ h3.sec{font-size:13px;color:var(--muted);margin:18px 0 6px;font-weight:700}
     <button id="bMemo" aria-pressed="false" title="답을 가리고 눌러서 확인">암송 모드</button>
     <button id="bAll" title="모든 주일과 문답을 펼침">모두 펼치기</button>
     <button id="bFit" title="처음 화면으로">처음으로</button>
+    <a class="tlink" href="teacher/">교사용 교재</a>
     <button id="bTheme" title="밝게/어둡게">◐</button>
   </div>
 </header>
