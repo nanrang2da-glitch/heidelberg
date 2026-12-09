@@ -1,5 +1,5 @@
-// 오프라인용 서비스 워커 — 버전: teacher-20261203-112237
-const CACHE = "hc-teacher-teacher-20261203-112237";
+// 오프라인용 서비스 워커 — 버전: teacher-20261209-163433
+const CACHE = "hc-teacher-teacher-20261209-163433";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
